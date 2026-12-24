@@ -59,3 +59,112 @@ When a recording contains detected speech, transcription SHALL send the whole co
 #### Scenario: No speech
 - **WHEN** a synthetic recording is silent throughout
 - **THEN** the result reports no speech and the stub transcriber is not called
+
+### Requirement: Android processing has a terminal deadline
+Android SHALL terminate processing within a ten-minute client budget, cancel the upload, and clear pending insertion. A late response SHALL NOT copy text or alter a newer recording. Timeout/failure SHALL leave the original local recording available and permit a new recording.
+
+#### Scenario: Server never finishes
+- **WHEN** an upload or transcription response exceeds the processing budget
+- **THEN** Android reports timeout, leaves processing, and accepts a new recording without waiting for the old network worker
+
+### Requirement: Android reports explicit upload failures
+Android SHALL distinguish invalid recording, connection/timeout, HTTP rejection, and invalid response from successful transcription. It SHALL release HTTP streams/connections and SHALL NOT expose audio, transcripts, recording paths or response bodies in failure feedback/logs.
+
+#### Scenario: Error response
+- **WHEN** the server returns non-200, ok:false, or a malformed success payload
+- **THEN** Android reports failure and clears pending insertion without copying text
+
+### Requirement: Ordinary composer events preserve fresh ownership
+Automatic scrolling and keyboard/system overlay events SHALL preserve a pending insertion/send when the same target app/window and native composer remain valid. Actual target replacement or manual draft changes SHALL cancel automation.
+
+#### Scenario: Composer scrolls after insertion
+- **WHEN** the inserted text echoes and the same composer scrolls or resizes
+- **THEN** the request remains eligible for one validated send
+
+### Requirement: Refreshed draft is authoritative
+Once Android reports the exact inserted draft from a refreshed native editor, an older cached tree snapshot SHALL NOT be treated as a manual edit or clear. The flow SHALL use refreshed identity, text and geometry before activation.
+
+#### Scenario: Tree still contains the previous draft
+- **WHEN** a refreshed composer contains the inserted text but Android child enumeration still returns the previous text
+- **THEN** the older snapshot does not cancel the send and the uniquely validated action remains eligible
+
+### Requirement: Semantic activation without duplicate fallback
+Android SHALL prefer ACTION_CLICK on the validated primary action. Only rejected
+activation SHALL permit a native tap of that same freshly validated control.
+Accepted activation SHALL NOT be retried. Unchanged draft through the separate
+confirmation deadline SHALL produce unconfirmed-send feedback.
+
+#### Scenario: Native action invokes React Native handler
+- **WHEN** ACTION_CLICK is accepted and the mock handler resets the expected draft
+- **THEN** local submission is confirmed and no touch fallback occurs
+
+#### Scenario: Accepted action is ineffective
+- **WHEN** an accepted action leaves the expected draft unchanged
+- **THEN** automation reports unconfirmed send without another activation
+
+#### Scenario: Rejected action
+- **WHEN** Android rejects ACTION_CLICK before activation
+- **THEN** one gesture may activate the validated live control
+
+### Requirement: Independent echo and Send readiness
+Android SHALL bound insertion echo separately from Send readiness. It SHALL start
+the five-second readiness allowance once at the first exact echo, reread live
+state on events or bounded polling, and activate a ready Send immediately without
+a minimum wait. It SHALL NOT activate Stop or extend readiness on repeated events.
+
+#### Scenario: Delayed Stop-to-Send transition
+- **WHEN** Stop becomes an enabled Send three seconds after confirmed insertion
+- **THEN** fresh semantics permit one immediate submission
+
+#### Scenario: Stale cached Stop or disabled state
+- **WHEN** discovery returns a cached snapshot of a now-ready control
+- **THEN** native refresh determines eligibility before any activation
+
+#### Scenario: Send already ready
+- **WHEN** exact insertion echo and an enabled Send are available immediately
+- **THEN** no readiness timer delay precedes activation
+
+### Requirement: Dictation appends to any app's composer
+Android SHALL insert a completed dictation into the focused application's composer
+by appending it to the existing draft, separated by one space, and SHALL NOT discard
+the draft. A placeholder reported as editor text SHALL be treated as an empty draft.
+Echo confirmation SHALL compare whitespace-normalized text.
+
+#### Scenario: Draft already typed
+- **WHEN** the composer contains "fix the bug" and the transcript is "and add a test"
+- **THEN** the composer contains "fix the bug and add a test"
+
+#### Scenario: Web echo whitespace differs
+- **WHEN** the editor reports the written draft with a trailing paragraph break
+- **THEN** insertion is confirmed
+
+### Requirement: Composer submit for every app
+Android SHALL use the same single-dispatch composer flow for every application. It
+SHALL click only an enabled control inside the composer whose accessible name exactly
+matches a submit name (including `Submit message`, `Queue message`, `Steer message`),
+SHALL NOT dispatch IME enter or click controls matched by substring, and SHALL report
+the confirmed outcome.
+
+#### Scenario: Agent running in T3 Code
+- **WHEN** the composer's control is named `Queue message`
+- **THEN** it is clicked once and `Queued ✓` is shown after the composer clears
+
+#### Scenario: Provider without text search
+- **WHEN** accessibility text search returns no nodes and the submit control sits one level above a wrapper holding other controls
+- **THEN** a bounded walk finds the control and the draft is sent once
+
+### Requirement: Volume key holds
+Volume key taps SHALL act on release and 500 ms holds SHALL act once while held,
+replacing double presses. With Dictation Mode off, a Volume Up tap SHALL raise the
+volume with the system slider and Volume Down SHALL pass through.
+
+#### Scenario: Hold Volume Down in Dictation Mode
+- **WHEN** Volume Down is held for 500 ms
+- **THEN** auto-send toggles once and no insertion occurs
+
+### Requirement: Silent feedback
+Voice Vault SHALL NOT play sounds for recording, completion or mode changes.
+
+#### Scenario: Start recording
+- **WHEN** recording starts
+- **THEN** only haptic and pill feedback occur
