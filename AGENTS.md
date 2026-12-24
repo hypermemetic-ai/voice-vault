@@ -18,10 +18,9 @@ Keep recordings, transcripts and voice profiles local/private; no real audio, pr
 
 ## Native entry
 Use the existing stock Codex login/model configuration from this repository root.
-Current capability baselines are in `openspec/specs/`; exact supporting contracts
-and coverage limits are mapped in `docs/native-readiness.md`. OpenSpec uses the
-stock `spec-driven` schema.
-Do not add an orchestrator, custom schema, wrappers or CLI dependencies.
+Current capability baselines are in `docs/`; exact supporting contracts
+and coverage limits are mapped in `docs/native-readiness.md`.
+Do not add an orchestrator, wrappers or CLI dependencies.
 Preserve unrelated local edits, staged work, branches and worktrees. Repository
 readiness does not authorize deployment, shared-runtime changes or a second
 concurrent primary conversation.

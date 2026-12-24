@@ -46,8 +46,7 @@ count and feedback) and `logcat.log` under `VV_NATIVE_OUT`. `--build-only` build
 without requiring or changing an emulator; that is **not native verification**.
 
 Historical evidence and limits of the prior 25-case run remain in
-[VERIFICATION.md](VERIFICATION.md). The 1.2.17 verification receipt is tracked in
-`openspec/changes/fix-paseo-dispatch-and-key-filter/verification.md`.
+[VERIFICATION.md](VERIFICATION.md).
 
 The current test-only harness covers 34 cases: four exact labels × short/multiline × actual
 keyboard closed/open; delayed echo replacing an existing draft; disabled,
@@ -74,4 +73,3 @@ Current readiness checks refresh the focused draft and live submit control.
 Insertion echo has a two-second bound; Send readiness has a separate five-second
 bound starting at the first exact echo. There is no minimum wait: a ready control
 sends immediately. Events advance the pending check without extending its budget.
-Historical verification receipts remain under `openspec/changes/`.

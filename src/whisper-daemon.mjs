@@ -138,7 +138,7 @@ const server = http.createServer(async (req, res) => {
         return;
       }
 
-      // Refuse an oversized clip before it reaches the model (design D7). An
+      // Refuse an oversized clip before it reaches the model. An
       // unreadable header is passed through exactly as before.
       const bound = audioBoundDecision(readWavHeader(wav), resolveMaxAudioMs());
       if (bound.blocked) {

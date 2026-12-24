@@ -1,5 +1,5 @@
 /**
- * Hermetic tests for the warm daemon's audio-length guard (design D7).
+ * Hermetic tests for the warm daemon's audio-length guard.
  *
  * The daemon module starts a server and spawns `handy` at import time, so it is
  * never imported here. Instead these tests exercise the side-effect-free

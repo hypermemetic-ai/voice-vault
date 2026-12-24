@@ -1,5 +1,5 @@
 /**
- * WAV duration parsing and the warm daemon's audio-length bound (design D7).
+ * WAV duration parsing and the warm daemon's audio-length bound.
  *
  * The Bark model allocates a compute buffer that grows with the square of the
  * clip length, so an oversized request can abort the model process. The daemon

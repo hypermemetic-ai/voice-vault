@@ -375,7 +375,7 @@ export function createAppServer(options = {}) {
     else archiveWaiters.push(resolve);
   });
 
-  // Streamed-recording sessions (design D2-D7). Their PCM lives in the intake
+  // Streamed-recording sessions. Their PCM lives in the intake
   // folder: staging when configured, the archive otherwise.
   const streamDir = stagingDir || rawDir;
   const streamTranscribe = options.streamTranscribe || defaultTranscribe;
@@ -471,7 +471,7 @@ export function createAppServer(options = {}) {
     liveAttempts.add(claimed.id);
     try {
       // Wait for the last piece transcribed while streaming, then let the
-      // recording's own piece loop reuse everything already cached (D4).
+      // recording's own piece loop reuse everything already cached.
       if (session) {
         try { await session.whenIdle(); } catch {}
       }
@@ -503,7 +503,7 @@ export function createAppServer(options = {}) {
 
   // Save and process one accepted intake under `id`. Shared by the upload
   // route and a streamed finish so identity checks, replay, staging and
-  // archiving behave identically (design D5). A stream session, when present,
+  // archiving behave identically. A stream session, when present,
   // contributes the pieces already transcribed ahead of time.
   const acceptIntake = async ({ res, id, audioData, extension, durationMs, clientDevice, streamSession = null }) => {
     try {
@@ -557,7 +557,7 @@ export function createAppServer(options = {}) {
   };
 
   // -------------------------------------------------------------
-  // API: Streamed recording intake (design D2, D3, D5, D7)
+  // API: Streamed recording intake
   // -------------------------------------------------------------
   const appendStream = async (req, res, url, id) => {
     if (store.getRecording(id)) {
@@ -837,14 +837,14 @@ export function createAppServer(options = {}) {
           sendJson(res, 400, { ok: false, errorCategory: "invalid_identity" }); return;
         }
         const id = suppliedId || crypto.randomUUID();
-        // A fallback upload for a recording that streamed keeps its piece cache (D7).
+        // A fallback upload for a recording that streamed keeps its piece cache.
         await acceptIntake({ res, id, audioData, extension, durationMs, clientDevice,
           streamSession: takeStreamSession(id) });
         return;
       }
 
       // -------------------------------------------------------------
-      // API: Streamed recording (design D2, D5)
+      // API: Streamed recording
       // -------------------------------------------------------------
       const streamMatch = pathname.match(/^\/api\/recording\/([^/]+)\/stream(\/finish)?$/);
       if (req.method === "POST" && streamMatch) {

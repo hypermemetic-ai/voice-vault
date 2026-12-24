@@ -3,7 +3,7 @@
  *
  * All audio is synthesised in memory (tones, amplitude-modulated bursts and
  * silences); nothing is read from the recordings directory and no model,
- * socket or binary is touched. The tests pin the design D2 rules: bounded
+ * socket or binary is touched. The tests pin the cutting rules: bounded
  * pieces, pause-aligned cuts, forced overlap, full coverage, and identical
  * boundaries for batch and arbitrarily chunked input.
  */
@@ -215,7 +215,7 @@ test("short pauses, quiet room tone and longPauseMs 0 leave audio untouched", ()
 });
 
 test("an invalid environment combination falls back to the defaults", async () => {
-  // A window past the maximum piece length is the design's example.
+  // A window past the maximum piece length is invalid.
   await withEnv({ VOICE_VAULT_PIECE_WINDOW_END_MS: 60000 }, () => {
     assert.deepEqual(resolvePieceOptions(), { ...DEFAULT_PIECE_OPTIONS });
   });

@@ -7,7 +7,7 @@ Avoid wedged backends and stale Android insertion without claiming real-device l
 This is a current implemented/accepted baseline, not a proposal or full live
 certification. It governs this capability as it evolves; linked contracts retain
 exact supporting detail. Planned work and coverage limits remain outside the
-baseline in [native readiness](../../../docs/native-readiness.md).
+baseline in [native readiness](native-readiness.md).
 
 Evidence (paths relative to repository root): `src/transcriber.mjs`, `test/transcriber.test.mjs`, `android/src/ai/hypermemetic/voicevault/PendingDictation.java`, `android/src/ai/hypermemetic/voicevault/FloatingStatus.java`, `test/android-state.test.mjs`.
 
