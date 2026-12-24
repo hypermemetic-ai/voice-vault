@@ -3,12 +3,12 @@
  *
  * A session owns `<id>.stream.pcm` (raw 16 kHz mono PCM16, no header) in the
  * intake folder and an incremental piece cutter. Appends are offset-addressed
- * and idempotent (design D2). Every piece the cutter finalizes is transcribed
+ * and idempotent. Every piece the cutter finalizes is transcribed
  * in the background, one at a time, and cached by sample bounds plus PCM hash
- * so the final recording can reuse it (design D3/D4).
+ * so the final recording can reuse it.
  *
  * The phone keeps the durable WAV copy; this file is only a fast path and is
- * deleted at finish or after an hour without activity (design D6).
+ * deleted at finish or after an hour without activity.
  */
 
 import crypto from "node:crypto";
@@ -47,7 +47,7 @@ function pcm16View(bytes) {
  * Create one stream session.
  *
  * A file left by an earlier process is adopted at its current size, so a
- * finish after a server restart still verifies it (design D6); it simply has
+ * finish after a server restart still verifies it; it simply has
  * no cached pieces. Appending to an adopted session replays the file into the
  * cutter before the new bytes so later piece boundaries stay identical.
  *
@@ -171,7 +171,7 @@ export function createStreamSession({
     get lastActivity() { return lastActivity; },
 
     /**
-     * Append `bytes` at PCM byte offset `offset` (design D2).
+     * Append `bytes` at PCM byte offset `offset`.
      * Callers validate that both offset and length are even.
      *
      * @returns {{ok: true, received: number}|{ok: false, errorCategory: string, received: number}}
@@ -208,7 +208,7 @@ export function createStreamSession({
       try { return files.readFileSync(file); } catch { return Buffer.alloc(0); }
     },
 
-    /** The canonical WAV a client hashes at finish (design D1). */
+    /** The canonical WAV a client hashes at finish. */
     wav() {
       return encodePcm16Wav(this.pcm(), SAMPLE_RATE);
     },
@@ -227,7 +227,7 @@ export function createStreamSession({
 }
 
 /**
- * Delete stream session files idle for more than `maxIdleMs` (design D6).
+ * Delete stream session files idle for more than `maxIdleMs`.
  * In-memory state for a removed file is dropped from `sessions`.
  *
  * @returns {string[]} removed file paths

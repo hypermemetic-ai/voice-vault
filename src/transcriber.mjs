@@ -383,7 +383,7 @@ export async function defaultTranscribe(wavPath, reqId, options = {}) {
   throw failure;
 }
 
-/** Degradation order used to report the worst tier any piece needed (D6). */
+/** Degradation order used to report the worst tier any piece needed. */
 const BACKEND_DEGRADATION = Object.freeze({
   daemon_gpu: 0,
   handy_direct_gpu: 1,
@@ -407,7 +407,7 @@ function mostDegradedBackend(backends) {
 /**
  * Cache key for one bounded piece: its sample bounds plus a hash of its PCM.
  * Streaming fills this cache ahead of time and the final recording looks it up
- * again (design D3/D4). Hashing the audio means a result can never be reused
+ * again. Hashing the audio means a result can never be reused
  * for a different recording or for gated/high-passed audio.
  *
  * @param {number} startSample
@@ -432,7 +432,7 @@ function seamWords(text) {
 
 /**
  * Drop the longest run of words the later piece repeats from the end of the
- * earlier one (design D5). Only forced seams call this: a forced cut overlaps
+ * earlier one. Only forced seams call this: a forced cut overlaps
  * the audio, so the model writes the seam words twice. Pause seams are never
  * deduplicated.
  */
@@ -611,7 +611,7 @@ export async function transcribeAudioFile(rawAudioPath, reqId = `req-${Date.now(
 
     fs.writeFileSync(filteredWavPath, audioToTranscribe);
 
-    // 4. Bounded pieces (design D1-D3). Audio within one piece keeps the
+    // 4. Bounded pieces. Audio within one piece keeps the
     //    original single-request path; only its response gains `pieces`.
     const transcribe = options.transcribe || defaultTranscribe;
     const decodedAudio = decodeWav(audioToTranscribe);
@@ -651,7 +651,7 @@ export async function transcribeAudioFile(rawAudioPath, reqId = `req-${Date.now(
       };
     }
 
-    // 5. Sequential per-piece cascade (D4), forced-seam dedup and join (D5).
+    // 5. Sequential per-piece cascade, forced-seam dedup and join.
     const pieces = cutPieces(decodedAudio.samples, pieceOptions);
     const pieceBackends = [];
     const pieceAttempts = [];

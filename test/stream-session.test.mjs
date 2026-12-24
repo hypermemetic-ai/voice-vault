@@ -1,6 +1,6 @@
 /**
- * Streamed intake sessions: offset appends (design D2), ahead-of-time piece
- * transcription (D3), and abandonment (D6). Everything here is synthetic PCM in
+ * Streamed intake sessions: offset appends, ahead-of-time piece
+ * transcription, and abandonment. Everything here is synthetic PCM in
  * a temp directory; no backend is ever reached.
  */
 
@@ -102,7 +102,7 @@ test("finalized pieces are transcribed in the background, one at a time, and cac
   await session.whenIdle();
 
   // 3 minutes of continuous tone cut at 45 s: four pieces finalize while
-  // streaming and the last one only at finish (design D3).
+  // streaming and the last one only at finish.
   assert.deepEqual(calls, ["long-s0", "long-s1", "long-s2", "long-s3"]);
   assert.equal(maxActive, 1, "pieces are transcribed strictly one at a time");
   assert.equal(session.cache.size, 4);

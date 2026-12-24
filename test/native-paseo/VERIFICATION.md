@@ -44,7 +44,7 @@ run exactly:
 - Native cases: 16 label × short/multiline × keyboard closed/open combinations;
   delayed echo/existing draft; disabled, ambiguous and context-only controls;
   auto-send off; manual send/remount, clear, edit and navigation/remount.
-  Raw exported bounds/labels/actions and counts: [`evidence/native-25.log`](evidence/native-25.log).
+  Raw exported bounds/labels/actions and counts: `evidence/native-25.log`.
 - Release: `bash android/build-apk.sh` — succeeded, final wall time **5.46s**.
   `apksigner verify --print-certs public/voice-vault.apk` — passed in **0.12s**,
   original certificate SHA-256

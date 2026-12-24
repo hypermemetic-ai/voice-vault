@@ -7,7 +7,7 @@ Maintain local speaker/profile processing and honest optional-gate fallback.
 This is a current implemented/accepted baseline, not a proposal or full live
 certification. It governs this capability as it evolves; linked contracts retain
 exact supporting detail. Planned work and coverage limits remain outside the
-baseline in [native readiness](../../../docs/native-readiness.md).
+baseline in [native readiness](native-readiness.md).
 
 Evidence (paths relative to repository root): `README.md`, `src/gate.mjs`, `src/profile.mjs`, `src/speaker.mjs`, `src/transcriber.mjs`, `test/gate.test.mjs`, `test/speaker.test.mjs` (read, not model-executed here).
 

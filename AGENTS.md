@@ -14,14 +14,13 @@ Report what was delivered and verified. For work remaining, identify its owner a
 
 Read README.md; backend is src/server.mjs/transcriber.mjs, speaker/profile/gate/VAD/WAV modules and SQLite storage. Android source/build routes are in android/; see native-Paseo fixtures under test/native-paseo. For hermetic readiness use `node --test test/wav.test.mjs test/vad.test.mjs test/transcriber.test.mjs test/android-state.test.mjs` with speaker auto-download off. Full npm test, test:e2e and verify have distinct dependency/hardware tiers.
 
-Keep recordings, transcripts and voice profiles local/private; no real audio, profiles or stores in development agent/cloud inputs. Tests must use synthetic/temporary state, stub backends and no model downloads. Preserve signing identity exactly; do not rebuild/install APKs, operate phones/microphones or call real inference for docs. scripts/verify-ticket.mjs is product verification, not obsolete orchestration. Existing server/desktop/AGY/Pi clients and dirty linked Android worktrees remain: do not change runtime or reconcile them by reset.
+Keep recordings, transcripts and voice profiles local/private; no real audio, profiles or stores in development agent/cloud inputs. Tests must use synthetic/temporary state, stub backends and no model downloads. Preserve signing identity exactly; do not rebuild/install APKs, operate phones/microphones or call real inference for docs. scripts/verify-ticket.mjs is product verification, not obsolete orchestration. Existing server/desktop/AGY clients and dirty linked Android worktrees remain: do not change runtime or reconcile them by reset.
 
 ## Native entry
 Use the existing stock Codex login/model configuration from this repository root.
-Current capability baselines are in `openspec/specs/`; exact supporting contracts
-and coverage limits are mapped in `docs/native-readiness.md`. OpenSpec uses the
-stock `spec-driven` schema.
-Do not add an orchestrator, custom schema, wrappers or CLI dependencies.
+Current capability baselines are in `docs/`; exact supporting contracts
+and coverage limits are mapped in `docs/native-readiness.md`.
+Do not add an orchestrator, wrappers or CLI dependencies.
 Preserve unrelated local edits, staged work, branches and worktrees. Repository
 readiness does not authorize deployment, shared-runtime changes or a second
 concurrent primary conversation.

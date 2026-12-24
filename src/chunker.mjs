@@ -4,7 +4,7 @@
  * The Bark 3.0 Clean model encodes a whole clip as one graph, so its GPU
  * compute buffer grows roughly with the square of the clip length. Recordings
  * longer than one piece are therefore cut into bounded pieces *before* they
- * reach any backend (design D1/D2). A cut sits in the quietest stretch of the
+ * reach any backend. A cut sits in the quietest stretch of the
  * 20-40 s window when that stretch is a pause; otherwise it falls at the
  * configured maximum and overlaps the next piece so no word is lost at a hard
  * seam.
@@ -14,12 +14,13 @@
  * buffered (or at `finish()`), and the pause threshold is derived only from
  * audio inside `[s, s + windowEndMs]`. Both rules make the result independent
  * of how the audio was split into pushes: batch and incremental cutting emit
- * identical boundaries (spec: Incremental cutting).
+ * identical boundaries (Incremental cutting in
+ * docs/long-recording-transcription.md).
  */
 
 import { frameLevelsDb } from "./vad.mjs";
 
-/** Defaults from design D2. Environment overrides are read per call (D9). */
+/** Defaults. Environment overrides are read per call. */
 export const DEFAULT_PIECE_OPTIONS = Object.freeze({
   sampleRate: 16000,
   maxMs: 45000,
@@ -81,7 +82,7 @@ function validOptions(options) {
  * Explicit options win over the `VOICE_VAULT_PIECE_*` environment variables,
  * which win over {@link DEFAULT_PIECE_OPTIONS}. An invalid combination (for
  * example a cut window past the maximum piece length) falls back to the
- * defaults, as required by design D9.
+ * defaults.
  *
  * @param {object} [options]
  * @returns {typeof DEFAULT_PIECE_OPTIONS}

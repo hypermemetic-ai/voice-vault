@@ -1,7 +1,7 @@
 /**
- * Streamed recording intake over the real routes (design D2, D3, D5-D7).
+ * Streamed recording intake over the real routes.
  *
- * Every scenario from the spec delta runs against an isolated temp folder, a
+ * Every scenario runs against an isolated temp folder, a
  * synthetic PCM stream and a stub backend; nothing here reaches a daemon, a
  * model or a real recording.
  */

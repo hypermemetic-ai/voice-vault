@@ -404,7 +404,7 @@ test("defaultTranscribe honours per-tier env overrides and injected queries", as
 });
 
 // ---------------------------------------------------------------------------
-// Direct tiers use the configured model (design D8)
+// Direct tiers use the configured model
 // ---------------------------------------------------------------------------
 
 test("queryHandyDirect passes WHISPER_MODEL to handy instead of turbo", async () => {
@@ -442,7 +442,7 @@ test("queryHandyDirect passes WHISPER_MODEL to handy instead of turbo", async ()
 });
 
 // ---------------------------------------------------------------------------
-// Chunked long-recording transcription (design D3-D6)
+// Chunked long-recording transcription
 // ---------------------------------------------------------------------------
 
 const PIECE_SR = 16000;
@@ -730,7 +730,7 @@ test("a piece that exhausts every tier fails the whole transcription with its in
 });
 
 // ---------------------------------------------------------------------------
-// Ahead-of-time piece cache (design D3/D4)
+// Ahead-of-time piece cache
 // ---------------------------------------------------------------------------
 
 /** Cache entries keyed exactly like a stream session fills them. */
